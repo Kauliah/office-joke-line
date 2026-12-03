@@ -28,6 +28,9 @@ if (JOKE.length < 1 || JOKE.length > 200) {
 if (JOKE.trim().length === 0) {
   fail("joke is only whitespace");
 }
+if (JOKE !== JOKE.trim()) {
+  fail("joke has leading or trailing whitespace");
+}
 if (/[\r\n]/.test(JOKE)) {
   fail("joke must be a single line");
 }
@@ -44,4 +47,5 @@ if (back !== JOKE) {
   fail("entry.txt does not match the joke");
 }
 
-console.log(`wrote ${JOKE.length} characters to ${outPath}`);
+console.log(`wrote ${JOKE.length} characters to ${outPath}:`);
+console.log(JOKE);
